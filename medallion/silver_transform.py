@@ -24,7 +24,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
     ArrayType,
@@ -217,7 +217,7 @@ def transform_bronze_to_silver(spark: SparkSession,
     # ── Deduplicate ──────────────────────────────────────────────────────────
     # Keep the most recently scraped version of each job_id
     window = (
-        F.Window
+        Window
         .partitionBy("job_id")
         .orderBy(F.col("scraped_at").desc())
     )
