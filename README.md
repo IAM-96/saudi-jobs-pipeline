@@ -17,7 +17,7 @@ Yet job seekers and hiring managers lack real-time, structured intelligence on *
 skills are in demand, where hiring is concentrated, and how salaries compare by seniority**.
 
 This pipeline solves that by collecting Data Engineering job postings daily,
-processing them through a production-grade streaming architecture, and delivering
+processing them through a streaming architecture, and delivering
 business-ready analytics tables to Power BI.
 
 **Questions this pipeline answers:**
@@ -97,12 +97,9 @@ saudi-jobs-pipeline/
 │   ├── dag_silver_transform.py     # DAG 2: Bronze → Silver (daily 07:00 UTC)
 │   └── dag_gold_aggregate.py       # DAG 3: Silver → Gold (daily 09:00 UTC)
 │
-├── analytics/
-│   ├── business_queries.sql        # 5 business SQL questions + bonus query
-│   └── powerbi_schema.md           # Power BI data model documentation
-│
-└── architecture/
-    └── architecture_diagram.png    # [See ASCII diagram above]
+└── analytics/
+    ├── business_queries.sql        # 5 business SQL questions + bonus query
+    └── powerbi_schema.md           # Power BI data model documentation
 ```
 
 ---
@@ -121,7 +118,7 @@ saudi-jobs-pipeline/
 ### Step 1: Clone & Configure
 
 ```bash
-git clone https://github.com/ibrahimabkar/saudi-jobs-pipeline.git
+git clone https://github.com/IAM-96/saudi-jobs-pipeline.git
 cd saudi-jobs-pipeline
 
 # Create .env file
@@ -263,6 +260,8 @@ python quality/data_quality_checks.py --strict
 
 ## 📊 Sample Output
 
+> The figures below are illustrative. They show the format of each output, not results from real job postings. The pipeline uses synthetic data by default.
+
 ### Bronze Layer
 ```
 data/bronze/jobs/
@@ -373,10 +372,10 @@ like "الرياض" and "Riyadh" refer to the same place — the normalisation m
 
 ## 👤 Author
 
-**Ibrahim Abkar** — Data Engineer  
+**Ibrahim Abakar** — Data Engineer  
 📧 ibrahimabkar1996@gmail.com
 
 ---
 
-*Built as a portfolio demonstration of production data engineering practices
+*Built as a portfolio demonstration of data engineering practices
 for the Saudi Arabian job market. All data is synthetic by default.*
